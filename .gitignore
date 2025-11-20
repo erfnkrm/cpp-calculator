@@ -1,0 +1,13 @@
+# Build artifacts
+calculator
+*.o
+
+# Build directories (later)
+build/
+bin/
+obj/
+
+# IDE junk
+.vscode/
+*.swp
+*.swo

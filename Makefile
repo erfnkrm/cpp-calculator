@@ -1,10 +1,14 @@
-# Makefile
 CXX = g++
-CXXFLAGS = -Wall -std=c++11
+CXXFLAGS = -Wall -Wextra -std=c++11 -Iinclude
+
 TARGET = calculator
-SOURCES = main.cpp calculator.cpp
-$(TARGET): $(SOURCES)
-$(CXX) $(CXXFLAGS) -o $(TARGET) $(SOURCES)
+SOURCES = src/main.cpp src/calculator.cpp
+OBJECTS = $(SOURCES:.cpp=.o)
+
+$(TARGET): $(OBJECTS)
+	$(CXX) $(CXXFLAGS) $^ -o $@
+
 clean:
-rm -f $(TARGET)
+	rm -f $(TARGET) $(OBJECTS)
+
 .PHONY: clean
